@@ -1,4 +1,4 @@
-# Day 1
+# [Day 1](https://github.com/Lcamdom/RBGE-assembly_course/wiki/Home/_edit#day1)
 ## 1. Course intro
 ## 2. Intro to genome sequencing
 ### 2.1 Genome data QC: practical exercise

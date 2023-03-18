@@ -5,6 +5,8 @@ Welcome to the RBGE-assembly_course wiki! Here you will find all the course docu
 A few main aspects of the course:
  * We will work from the [cropdiversity server](https://help.cropdiversity.ac.uk/). Everyone is expected to have access to cropdiversity and creat their own working space wherever they prefer. 
  * The course materials (datasets, scripts and output files) can be found on: /mnt/shared/projects/rbge/GATC-course/. 
+ * This course does not include any introduction on how to work on the command line or how to use the server...
+ * The aim of the course is ...
 
 You'll find the course intro slides [here](https://docs.google.com/presentation/d/1LIe6Et_eUkI9yX-mJajGCG7Cpf_wb_8gIa3szm3H7ZU/edit?usp=sharing).
 

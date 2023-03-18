@@ -1,4 +1,4 @@
-## 1. Intro to the course
+## 1. Course intro
 ## 2. Intro to genome sequencing
 ### 2.1 Genome data QC: practical exercise
 ## 3. The genome assembly process

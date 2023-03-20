@@ -12,10 +12,14 @@ A few main aspects of the course:
 
 You'll find the course intro slides [here](https://docs.google.com/presentation/d/1LIe6Et_eUkI9yX-mJajGCG7Cpf_wb_8gIa3szm3H7ZU/edit?usp=sharing).
 
-## 2. Intro to genome sequencing
+## 2. Intro to genome sequencing and NGS data
+
 
 ### 2.1 Genome data QC: practical exercise
+#### Short read data
 
+#### Long read data
+To check the quality of your long read dataset we are using [Nanoplot](https://github.com/wdecoster/NanoPlot).
 
 You can run Nanoplot yourself on the Begonia luxurians HiFi dataset by running the following command:
 ```
@@ -34,7 +38,7 @@ This is how the script looks like:
 ##path to the file
 /mnt/shared/projects/rbge/GATC-course/raw_data/HiFi/m64175e_221214_164117.hifi_reads.fastq.gz
 ```
-You can have a look at the output files here on ```/home/lcampos/projects/rbge/GATC-course/1-data_QC/long_HiFi_reads/Nanoplot/output``` or just clicking [here](https://drive.google.com/file/d/1DqJoMsAFzk0DPW9KOYyYGVbb60zX0-lA/view?usp=share_link) to download the full html report.
+You can have a look at the output files here on ```/home/lcampos/projects/rbge/GATC-course/1-data_QC/long_HiFi_reads/Nanoplot/output``` or just click [here](https://drive.google.com/file/d/1DqJoMsAFzk0DPW9KOYyYGVbb60zX0-lA/view?usp=share_link) to download the full html report.
 
 ## 3. The genome assembly process
 ### 3.1 Genome profiling using k-mers: practical exercise

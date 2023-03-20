@@ -1,6 +1,6 @@
 # [Day 1](https://github.com/Lcamdom/RBGE-assembly_course/wiki#day1)
 ## [1. Course intro](https://github.com/Lcamdom/RBGE-assembly_course/wiki#1-course-intro)
-## 2. Intro to genome sequencing
+## [2. Intro to genome sequencing](https://github.com/Lcamdom/RBGE-assembly_course/wiki#2-intro-to-genome-sequencing)
 ### 2.1 Genome data QC: practical exercise
 ## 3. The genome assembly process
 ### 3.1 Genome profiling using k-mers: practical exercise

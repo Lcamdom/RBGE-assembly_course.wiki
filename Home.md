@@ -3,10 +3,10 @@ Welcome to the RBGE-assembly_course wiki! Here you will find all the course docu
 ## 1. Course intro
 
 A few main aspects of the course:
- * We will work from the [cropdiversity server](https://help.cropdiversity.ac.uk/). Everyone is expected to have access to cropdiversity and creat their own working space wherever they prefer. 
+ * We will work from the [cropdiversity server](https://help.cropdiversity.ac.uk/). *Everyone is expected to have access to cropdiversity* and creat their own working space wherever they prefer. 
  * The course materials (datasets, scripts and output files) can be found on: /mnt/shared/projects/rbge/GATC-course/. 
- * This course does not include any introduction on how to work on the command line or on how to use cropdiversity. If you are new to all this, don't worry, you will still be able to follow the course. If you would like to do all the practical exercises, I'd recommend going through the [cropdiversity helpage](https://help.cropdiversity.ac.uk/slurm-overview.html#jobs) to learn how to submit jobs, and maybe check a command line tutorial for beginners like [this one](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview)
- * The aim of the course is ...
+ * This course *does not include any introduction on how to work on the command line or on how to use cropdiversity*. If you are new to all this, don't worry, you will still be able to follow the course. If you would like to do all the practical exercises, I'd recommend going through the [cropdiversity helpage](https://help.cropdiversity.ac.uk/slurm-overview.html#jobs) to learn how to submit jobs, and maybe check a command line tutorial for beginners like [this one](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview)
+ * The aim of the course is to 
 
 You'll find the course intro slides [here](https://docs.google.com/presentation/d/1LIe6Et_eUkI9yX-mJajGCG7Cpf_wb_8gIa3szm3H7ZU/edit?usp=sharing).
 

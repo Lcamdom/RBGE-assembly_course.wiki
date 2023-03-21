@@ -153,7 +153,7 @@ Each step will generate an output fasta, that will be the input of the next step
 On the other hand, hifiasm will resolve our haplotypes using the long Hi-Fi reads, and generate a "partially phased" primary assembly. This involves one single step, and therefore a simpler script:
 
 ```
- #!/bin/bash
+#!/bin/bash
 #SBATCH --partition=long
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=180G

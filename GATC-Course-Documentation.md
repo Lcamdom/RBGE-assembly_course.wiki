@@ -80,7 +80,113 @@ The slides from this session can be found [here](https://docs.google.com/present
 
 ### 3.1 Genome profiling using k-mers: practical exercise
 
+Let's explore the kmer distribution in one of our datasets. For this we are going to use [KMC](https://github.com/refresh-bio/KMC), which will decompose our reads into kmers, and then count the copies of each of them and plot their coverage distribution. For this exercise, we will use our HiFi dataset and look at its 21-mer distribution. You can submit the script directly from your working directory by sbatching ```/home/lcampos/projects/rbge/GATC-course/2-kmer_counting/script/kmc-k21.sh```
+
+This is what the script looks like:
+```
+#!/bin/bash
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=48G
+#SBATCH --job-name="kmc run HiFi"
+
+# kmer 21, 16 threads, counting kmer coverages between 1 and 100000x
+/mnt/shared/scratch/lcampos/apps/conda/bin/kmc \
+-k21 -ci1 -cs100000 -m16 \
+/mnt/shared/projects/rbge/GATC-course/raw_data/HiFi/m64175e_221214_164117.hifi_reads.fastq.gz \
+bluxurians-HiFi-k21 \
+./kmc/
+
+#getting a k-mer histogram
+/mnt/shared/scratch/lcampos/apps/conda/bin/kmc_tools transform bluxurians-HiFi-k21 histogram bluxurians-HiFi-k21.hist
+```
+One of our outputs will be a [.hist file](https://drive.google.com/file/d/1ZQZxCYOSqhnsVf-WPUHtnaZEXPsfYZpk/view?usp=share_link), a text file with two columns: coverage and number of unique kmers. You can plot this file directly or use tools such as [genomescope](http://qb.cshl.edu/genomescope/genomescope2.0/) to observe the distribution and try to fit a genome model to it. 
+
+### Questions
+ * Does *B. luxurians* have a homozygous or heterozygous genome?
+ * How does the Genomescope model fit our distribution? 
+ * Can we detect any polyploidy signal/evidence?
+ * How similar is the estimated genome size to our c-value? 
+
 ### 3.2 Two genome assembly approaches using short and long reads: practical exercise
+
+Given the high heterozygosity levels found on the *Begonia luxurians* genome, it is likely that we will have to deal with high levels of duplicated alleles in our data. There are assemblers that already take that into account, and post-assembly approaches that are designed to deal with said allelic duplications. For this course, we will use the [platanus_allee assembler](http://platanus.bio.titech.ac.jp/platanus2) with our short-read data, and [hifiasm](https://hifiasm.readthedocs.io/en/latest/index.html) to assemble our long-read data.
+
+**Keep in mind the aim is that you do ONE of these assemblies**, and we then discuss both alltogether in tomorrow's session!
+
+The platanus script is located here: ```/home/lcampos/projects/rbge/GATC-course/3-assembly/short_read_assembly/script/platanus.sh```
+Platanus_allee is an assembler that includes three modules, assemble, phase and consensus. This will help deal with the high levels of heterozygosity in our genome. Here's the whole script :
+```
+#!/bin/bash
+#SBATCH --partition=long
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=120G
+#SBATCH --job-name="Bluxurians platanus assembly"
+
+#primary assembly
+/mnt/shared/projects/rbge/platanus_assembler/Platanus_allee_v2.0.2_tmp_file_fixed/./platanus_allee assemble \
+-f /mnt/shared/projects/rbge/GATC-course/raw_data/illumina/luxurians_forward_paired.fq.gz \
+/mnt/shared/projects/rbge/GATC-course/raw_data/illumina/luxurians_reverse_paired.fq.gz \
+-o blux-platanus-assemble -t 32 -m 120 2>assembly.log
+
+##haplotype phasing
+
+/mnt/shared/projects/rbge/platanus_assembler/Platanus_allee_v2.0.2_tmp_file_fixed/./platanus_allee phase \
+-o blux-platanus-phased \
+-c ./blux-platanus-assemble_contig.fa \
+-IP1 /mnt/shared/projects/rbge/GATC-course/raw_data/illumina/luxurians_forward_paired.fq.gz \
+/mnt/shared/projects/rbge/GATC-course/raw_data/illumina/luxurians_reverse_paired.fq.gz \
+-t 32 2>phase.log
+
+#platanus consensus
+
+/mnt/shared/projects/rbge/platanus_assembler/Platanus_allee_v2.0.2_tmp_file_fixed/./platanus_allee consensus \
+-o blux-platanus-consensus \
+-c ./blux-platanus-phased_primaryBubble.fa \
+./blux-platanus-phased_nonBubbleHomoCandidate.fa \
+-IP1 /mnt/shared/projects/rbge/GATC-course/raw_data/illumina/luxurians_forward_paired.fq.gz \
+/mnt/shared/projects/rbge/GATC-course/raw_data/illumina/luxurians_reverse_paired.fq.gz \
+-t 32 2>consensus.log
+```
+
+Each step will generate an output fasta, that will be the input of the next step. Our final assembly after the "consensus" step will be in a fasta format with the name of ```blux-platanus-consensus_consensusScaffold.fa```. All platanus output files can be found here: ```/mnt/shared/projects/rbge/GATC-course/3-assembly/short_read_assembly/output/```
+
+On the other hand, hifiasm will resolve our haplotypes using the long Hi-Fi reads, and generate a "partially phased" primary assembly. This involves one single step, and therefore a simpler script:
+
+```
+ #!/bin/bash
+#SBATCH --partition=long
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=180G
+#SBATCH --job-name="Blux assembly hifiasm"
+
+/mnt/shared/scratch/lcampos/apps/conda/bin/hifiasm \
+-o Blux-hifiasm.asmm \
+-t 16 \
+/mnt/shared/projects/rbge/GATC-course/raw_data/HiFi/m64175e_221214_164117.hifi_reads.fastq.gz
+```
+
+Our Hifiasm run will generate a number of gfa files (assembly graph files). These can be visualised using [bandage](https://rrwick.github.io/Bandage/), and our primary assembly graph of *B. luxurians* looks like this:
+
+<img width="1268" alt="image" src="https://user-images.githubusercontent.com/28604909/226765791-e45461be-fc19-455b-aff7-dd5ce0d0c227.png">
+
+Gfa files can also easily transformed into fasta files with the following command:
+
+```
+awk '/^S/{print ">"$2"\n"$3}' in.gfa | fold > out.fa
+```
+
+E.g. To obtain the fasta file of our primary assembly:
+
+```
+awk '/^S/{print ">"$2"\n"$3}' Blux-hifiasm.asmm.bp.p_ctg.gfa | fold > Blux-hifiasm.asmm.bp.p_ctg.fa
+```
+
+### Questions
+ * Which assembly do you think will be more fragmented?
+ * What does the sneak peek of visualising the assembly graph tell us about our assembly?
+ * What can the file size of each assembly file tell us about our assembly results?
+
+
 
 # Day 2
 ### 3.3 Assesing your genome assembly: practical exercise

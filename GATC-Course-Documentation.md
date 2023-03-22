@@ -51,7 +51,7 @@ To check the quality of our long-read dataset we are using [Nanoplot](https://gi
 You can run Nanoplot yourself on the Begonia luxurians HiFi dataset by running the following command:
 ```sbatch /mnt/shared/projects/rbge/GATC-course/1-data_QC/long_HiFi_reads/Nanoplot/script/nanoplot.sh```
 
-This is how the script looks like:
+This is what the script looks like:
 ```
 #!/bin/bash
 #SBATCH --mem=2G
@@ -73,7 +73,7 @@ You can have a look at the output files here on ```/mnt/shared/projects/rbge/GAT
 
 ## 3. The genome assembly process
 
-In this section we will explore the process from reads to assembly: how much can my data say about my genome of interest brefore assembly? what assembly approaches can we use?
+In this section we will explore the process from reads to assembly: how much can my data say about my genome of interest before assembly? what assembly approaches can we use?
 
 The slides from this session can be found [here](https://docs.google.com/presentation/d/1GyWdWvs9u5BG9L376Ro6C8GOuBqSSWo8bhsotuX17WY/edit?usp=sharing).
 
@@ -110,7 +110,7 @@ One of our outputs will be a [.hist file](https://drive.google.com/file/d/1ZQZxC
 
 Given the high heterozygosity levels found on the *Begonia luxurians* genome, it is likely that we will have to deal with high levels of duplicated alleles in our data. There are assemblers that already take that into account, and post-assembly approaches that are designed to deal with said allelic duplications. For this course, we will use the [platanus_allee assembler](http://platanus.bio.titech.ac.jp/platanus2) with our short-read data, and [hifiasm](https://hifiasm.readthedocs.io/en/latest/index.html) to assemble our long-read data.
 
-**Keep in mind the aim is that you do ONE of these assemblies**, and we then discuss both alltogether in tomorrow's session!
+**Keep in mind the aim is that you do ONE of these assemblies**, and we then discuss both all together in tomorrow's session!
 
 The platanus script is located here: ```/mnt/shared/projects/rbge/GATC-course/3-assembly/short_read_assembly/script/platanus.sh```
 Platanus_allee is an assembler that includes three modules, assemble, phase and consensus. This will help deal with the high levels of heterozygosity in our genome. Here's the whole script :
@@ -189,15 +189,17 @@ We will look into what else can we do to assess the quality of our assemblies to
 
 # Day 2
 
-Today we start by looking into how can we tell whether our genome assembly is a good "representation" of our genome. Things that we should look into are contiguity, levels of duplication and missing sequences. For this, we are using two different tools: [BUSCO](https://busco.ezlab.org/) to assess genome completeness and [kat comp)](https://kat.readthedocs.io/en/latest/walkthrough.html#genome-assembly-analysis-using-k-mer-spectra) to build k-mer comparisons plots with our assembly and raw data.
+Today we start by looking into how can we tell whether our genome assembly is a good "representation" of our genome. Things that we should look into are contiguity, levels of duplication and missing sequences. For this, we are looking at the basic assembly stats and using two different tools: [BUSCO](https://busco.ezlab.org/) to assess genome completeness and [kat comp](https://kat.readthedocs.io/en/latest/walkthrough.html#genome-assembly-analysis-using-k-mer-spectra) to build k-mer comparisons plots with our assembly and raw data.
 
 ### 3.3 Assesing your genome assembly: practical exercise
 
-You will be able to find all the scripts and outputs for busco and kat comp **on both assemblies** here: ```/mnt/shared/projects/rbge/GATC-course/4-assembly_QC```
+First of all, let's look at the basic assembly stats of our assemblies. There's a simple tool call assembly-stats here: ```/mnt/shared/scratch/lcampos/apps/conda/bin/assembly-stats``` which can be run just by calling the assembly fasta file with it (e.g. ```/mnt/shared/scratch/lcampos/apps/conda/bin/assembly-stats assembly.fasta```. It will print all the stats (assembly size, number of contigs, N50 etc) in your terminal.
+
+Regarding the other tools, you will be able to find all the scripts and outputs for busco and kat comp **on both assemblies** here: ```/mnt/shared/projects/rbge/GATC-course/4-assembly_QC```
 
 Let's run both [BUSCO](https://busco.ezlab.org/) and [kat comp](https://kat.readthedocs.io/en/latest/walkthrough.html#genome-assembly-analysis-using-k-mer-spectra) on one of our assemblies (the hifiasm or platanus one). Here I will be only showing the scripts for one of the assemblies, but the only differences are the files and paths to either assembly or to the raw files.
 
-Here's how the busco script looks like (you can submit it by running ```sbatch /mnt/shared/projects/rbge/GATC-course/4-assembly_QC/busco/hifiasm_assembly/script/busco-hifiasm.sh```):
+Here's what the busco script looks like (you can submit it by running ```sbatch /mnt/shared/projects/rbge/GATC-course/4-assembly_QC/busco/hifiasm_assembly/script/busco-hifiasm.sh```):
 
 ```
 #! /bin/bash
@@ -250,7 +252,8 @@ Image from Arima genomics.
 
 There are countless pipelines to use Hi-C data for scaffolding, such as [SALSA](https://github.com/marbl/SALSA) or [YAhS](https://github.com/c-zhou/yahs). They are all based on mapping the Hi-C reads onto our assembly and joining the contigs based on the level of Hi-C signal, which translates into DNA interaction (aka genome proximity). Sadly we do not have Hi-C data of our *B. luxurians* genome to keep building on it. Nevertheless, here's an example from another genome (*Cirsium vulgare*, the Scottish thistle ):
 
-<img width="600" alt="image" src="https://user-images.githubusercontent.com/28604909/227026103-a59ea807-a7df-4237-be08-91ceb052b4e9.png">
+<img width="600" alt="image" src="https://user-images.githubusercontent.com/28604909/227060364-99948897-9611-44c8-8237-e4e2d468d88b.png">
+
 
 ### Questions:
 

@@ -23,7 +23,7 @@ Slides can be found [here](https://docs.google.com/presentation/d/1RGrOk_ehIlQwS
 To check the quality of our short-read dataset we are using [fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/). 
 
 You can run fastqc on the *Begonia luxurians* illumina dataset. Just type on your working directory:
-```sbatch /home/lcampos/projects/rbge/GATC-course/1-data_QC/short_reads/fastqc/script/fastqc.sh```
+```sbatch /mnt/shared/projects/rbge/GATC-course/1-data_QC/short_reads/fastqc/script/fastqc.sh```
 
 We have used a very simple script:
 ```
@@ -43,14 +43,13 @@ We have used a very simple script:
 
 exit
 ```
-The output of fastqc is a html report with a summary of the input data and indicating whether the dataset has any adapter contamination, duplications, contamination... 
-The fastqc reports of our *Begonia luxurians* datasets can also be downloaded for the [forward](https://drive.google.com/file/d/1FEC5LQxe0P8JMntMzGLNdeNAZTZmYJnC/view?usp=share_link) and [reverse](https://drive.google.com/file/d/17HcuWIs_y5ANEYW3yjmyARghXgo_xWsy/view?usp=share_link) reads.
+The output of fastqc is a html report with a summary of the input data and indicating whether the dataset has any adapter contamination, duplications, contamination... You can find all the output files on ```/mnt/shared/projects/rbge/GATC-course/1-data_QC/short_reads/fastqc/output```. The fastqc reports of our *Begonia luxurians* datasets can also be downloaded for the [forward](https://drive.google.com/file/d/1FEC5LQxe0P8JMntMzGLNdeNAZTZmYJnC/view?usp=share_link) and [reverse](https://drive.google.com/file/d/17HcuWIs_y5ANEYW3yjmyARghXgo_xWsy/view?usp=share_link) reads.
 
 #### Long read data
 To check the quality of our long-read dataset we are using [Nanoplot](https://github.com/wdecoster/NanoPlot).
 
 You can run Nanoplot yourself on the Begonia luxurians HiFi dataset by running the following command:
-```sbatch /home/lcampos/projects/rbge/GATC-course/1-data_QC/long_HiFi_reads/Nanoplot/script/nanoplot.sh```
+```sbatch /mnt/shared/projects/rbge/GATC-course/1-data_QC/long_HiFi_reads/Nanoplot/script/nanoplot.sh```
 
 This is how the script looks like:
 ```
@@ -65,7 +64,7 @@ This is how the script looks like:
 ##path to the file
 /mnt/shared/projects/rbge/GATC-course/raw_data/HiFi/m64175e_221214_164117.hifi_reads.fastq.gz
 ```
-You can have a look at the output files here on ```/home/lcampos/projects/rbge/GATC-course/1-data_QC/long_HiFi_reads/Nanoplot/output``` or just click [here](https://drive.google.com/file/d/1DqJoMsAFzk0DPW9KOYyYGVbb60zX0-lA/view?usp=share_link) to download the full html report.
+You can have a look at the output files here on ```/mnt/shared/projects/rbge/GATC-course/1-data_QC/long_HiFi_reads/Nanoplot/output``` or just click [here](https://drive.google.com/file/d/1DqJoMsAFzk0DPW9KOYyYGVbb60zX0-lA/view?usp=share_link) to download the full html report.
 
 ### General questions:
  * How much data do we have from shor-read and long-read datasets?
@@ -80,7 +79,7 @@ The slides from this session can be found [here](https://docs.google.com/present
 
 ### 3.1 Genome profiling using k-mers: practical exercise
 
-Let's explore the kmer distribution in one of our datasets. For this we are going to use [KMC](https://github.com/refresh-bio/KMC), which will decompose our reads into kmers, and then count the copies of each of them and plot their coverage distribution. For this exercise, we will use our HiFi dataset and look at its 21-mer distribution. You can submit the script directly from your working directory by sbatching ```/home/lcampos/projects/rbge/GATC-course/2-kmer_counting/script/kmc-k21.sh```
+Let's explore the kmer distribution in one of our datasets. For this we are going to use [KMC](https://github.com/refresh-bio/KMC), which will decompose our reads into kmers, and then count the copies of each of them and plot their coverage distribution. For this exercise, we will use our HiFi dataset and look at its 21-mer distribution. You can submit the script directly from your working directory by sbatching ```/mnt/shared/projects/rbge/GATC-course/2-kmer_counting/script/kmc-k21.sh```
 
 This is what the script looks like:
 ```
@@ -113,7 +112,7 @@ Given the high heterozygosity levels found on the *Begonia luxurians* genome, it
 
 **Keep in mind the aim is that you do ONE of these assemblies**, and we then discuss both alltogether in tomorrow's session!
 
-The platanus script is located here: ```/home/lcampos/projects/rbge/GATC-course/3-assembly/short_read_assembly/script/platanus.sh```
+The platanus script is located here: ```/mnt/shared/projects/rbge/GATC-course/3-assembly/short_read_assembly/script/platanus.sh```
 Platanus_allee is an assembler that includes three modules, assemble, phase and consensus. This will help deal with the high levels of heterozygosity in our genome. Here's the whole script :
 ```
 #!/bin/bash
@@ -186,10 +185,42 @@ awk '/^S/{print ">"$2"\n"$3}' Blux-hifiasm.asmm.bp.p_ctg.gfa | fold > Blux-hifia
  * What does the sneak peek of visualising the assembly graph tell us about our assembly?
  * What can the file size of each assembly file tell us about our assembly results?
 
-
+We will look into what else can we do to assess the quality of our assemblies tomorrow!
 
 # Day 2
+
+Today we start by looking into how can we tell whether our genome assembly is a good "representation" of our genome. Things that we should look into are contiguity, levels of duplication and missing sequences. For this, we are using two different tools: [BUSCO](https://busco.ezlab.org/) to assess genome completeness and [kat comp)](https://kat.readthedocs.io/en/latest/walkthrough.html#genome-assembly-analysis-using-k-mer-spectra) to build k-mer comparisons plots with our assembly and raw data.
+
 ### 3.3 Assesing your genome assembly: practical exercise
+
+You will be able to find all the scripts and outputs for busco and kat comp **on both assemblies** here: ```/mnt/shared/projects/rbge/GATC-course/4-assembly_QC```
+
+Let's run both [BUSCO](https://busco.ezlab.org/) and [kat comp](https://kat.readthedocs.io/en/latest/walkthrough.html#genome-assembly-analysis-using-k-mer-spectra) on one of our assemblies (the hifiasm or platanus one). Here I will be only showing the scripts for one of the assemblies, but the only differences are the files and paths to either assembly or to the raw files.
+
+Here's how the busco script looks like (you can submit it by running ```sbatch /mnt/shared/projects/rbge/GATC-course/4-assembly_QC/busco/hifiasm_assembly/script/busco-hifiasm.sh```):
+
+```
+#! /bin/bash
+#SBATCH --mem=12G
+#SBATCH --cpus-per-task=4
+#SBATCH --job-name="BUSCO-hifiasm-assembly"
+
+## path to the software
+/mnt/shared/scratch/lcampos/apps/conda/bin/busco \
+## you can run busco on genomes and transcriptomes- here we specify the mode genome
+-m genome \
+## our input file (assembly fasta), in this case the hifiasm one
+-i /mnt/shared/projects/rbge/GATC-course/3-assembly/long_read_assembly/output/Blux-hifiasm.asmm.bp.p_ctg.fa \
+## folder to write the ouptus in
+-o hifiasm-assembly-busco-results \
+## busco database. busco will have different set of genes for different groups of organisms. For this Begonia genome we are using a general eudicots database
+-l /mnt/shared/projects/rbge/GATC-course/4-assembly_QC/busco/busco_db/eudicots_odb10
+```
+
+If you'd like to run busco on the platanus assembly, the script is here ```/mnt/shared/projects/rbge/GATC-course/4-assembly_QC/busco/platanus_assembly/script/busco-platanus.sh```.
+
+
+
 ## 4. Improving your genome assembly
 Slides [here](https://docs.google.com/presentation/d/1er0K6HwZUMN-0s1FNjVkYclXqEkcwgFeiSv75fDJZjU/edit?usp=sharing).
 

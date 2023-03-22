@@ -67,9 +67,9 @@ This is how the script looks like:
 You can have a look at the output files here on ```/mnt/shared/projects/rbge/GATC-course/1-data_QC/long_HiFi_reads/Nanoplot/output``` or just click [here](https://drive.google.com/file/d/1DqJoMsAFzk0DPW9KOYyYGVbb60zX0-lA/view?usp=share_link) to download the full html report.
 
 ### General questions:
- * How much data do we have from shor-read and long-read datasets?
+ * How much data do we have from short-read and long-read datasets?
  * The genome size of *Begonia luxurians* is 342 Mbp. How much coverage do these datasets represent?
- * Do you think the same coverage will be needed for assembly from short-read and long-read data?
+ * Do you think the same coverage will be needed for assembly from short-read and long-read data? what would this depend on?
 
 ## 3. The genome assembly process
 

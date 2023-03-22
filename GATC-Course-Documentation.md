@@ -221,18 +221,35 @@ If you'd like to run busco on the platanus assembly, the script is here ```/mnt/
 
 
 ## 4. Improving your genome assembly
-Now we have a genome assembly, and thanks to the QC steps we know their completeness and duplication level. Here we will go through a number of steps that can be taken to improve a genome assembly by both improving contiguity and removing redundat alleles. Slides of this course section are [here](https://docs.google.com/presentation/d/1er0K6HwZUMN-0s1FNjVkYclXqEkcwgFeiSv75fDJZjU/edit?usp=sharing).
+Now we have a genome assembly, and thanks to the above QC steps we know their completeness and duplication level. Here we will go through a number of steps that can be taken to improve a genome assembly by both improving contiguity and removing redundat alleles. Slides of this course section are [here](https://docs.google.com/presentation/d/1er0K6HwZUMN-0s1FNjVkYclXqEkcwgFeiSv75fDJZjU/edit?usp=sharing).
 
 ### 4.1 Intro to haplotype purging
-When the heterozygosity is high and alleles are not collapsed together we have haplotype duplications in a genome assembly. Because all alleles should be evenly sequenced in a genome, these "duplicated" contigs will have half the coverage of the collapsed parts of the genome, and this can help distiguish and eliminate one of the copies from the main assembly. This step is called haplotype purging, and can be done by running the [purge_dups](https://github.com/dfguan/purge_dups) pipeline. This pipeline is very memory-heavy and we will not be running it during the course, but we will evaluate its performance on a few genomes. This can be assessed by looking at the assembly stats, busco or kat completeness plots before and after purging and assembly.
+When the heterozygosity is high and alleles are not collapsed together we have haplotype duplications in a genome assembly. Because all alleles should be evenly sequenced in a genome, these "duplicated" contigs will have half the coverage of the collapsed parts of the genome, and this can help distiguish and eliminate one of the copies from the main assembly. This step is called haplotype purging, and can be done by running the [purge_dups](https://github.com/dfguan/purge_dups) pipeline. This pipeline is very memory-heavy and we will not be running it during the course, but we will evaluate its performance on a few genomes. If you are curious about how purging affects the assembly, there are plenty of assemblies to look at on DToL's data from the [tolqc site](https://tolqc.cog.sanger.ac.uk/).
 
-For example:
+We can assess the purge_dups effect by looking at the assembly stats, busco or kat completeness plots before and after purging and assembly.
+For example, these are the assembly stats and busco results of the *B. luxurians* hifiasm assembly before and after purging:
+<img width="496" alt="image" src="https://user-images.githubusercontent.com/28604909/227014242-46d755e3-1e54-4464-b397-3afa0da95279.png">
 
+And these are the kmer completeness plots before purging:
+![Blux_reads_vs_primassembly-main mx spectra-cn](https://user-images.githubusercontent.com/28604909/227014970-f7fd860b-5ec8-4256-b18d-1a06a020c0ff.png)
+and after purging:
+![Blux_reads_vs_purgedassembly-main mx spectra-cn](https://user-images.githubusercontent.com/28604909/227015139-d844b64c-914e-41bb-9208-8a7ec40e7ad8.png)
 
+### Questions
+ * What are the main differences?
+ * Are these changes having an impact on the assembly quality? how?
+ * Which assembly version represents the genome better?
 
 ### 4.2 Intro to Hi-C scaffolding and genome manual curation
+
+Another way to improve our genome assembly's contiguity is by generating Hi-C data. This sequencing technique (chromosome conformation capture)
+
+
 ### 4.3 Genome curation using Hi-C maps: practical exercise
 
 ## 5. Closing remarks and final discussions
-Slides [here]().
+
+This slot is saved for final questions and take home messages. Please feel free to contact me with any feedback on the course!
+Slides of this section can be found [here](![Blux_reads_vs_purgedassembly-main mx spectra-cn](https://user-images.githubusercontent.com/28604909/227015139-d844b64c-914e-41bb-9208-8a7ec40e7ad8.png)
+).
 

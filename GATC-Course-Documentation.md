@@ -243,7 +243,10 @@ and after purging:
 
 ### 4.2 Intro to Hi-C scaffolding and genome manual curation
 
-Another way to improve our genome assembly's contiguity is by generating Hi-C data. This sequencing technique (chromosome conformation capture) is based on squencing paired-end short-read data from adjacent chromosomal regions, linking chromosomal structure directly to the genomic sequence. This type of dataset is of great help to build chromosome-level genome assemblies, and they can be used to scaffold our contigs into pseudo-chromosomes.
+Another way to improve our genome assembly's contiguity is by generating Hi-C data. This sequencing technique (chromosome conformation capture) is based on squencing paired-end short-read data from adjacent chromosomal regions, linking chromosomal structure directly to the genomic sequence (see image below). This type of dataset is of great help to build chromosome-level genome assemblies, and they can be used to scaffold our contigs into pseudo-chromosomes. Here's a [video](https://www.youtube.com/watch?v=-MxEw3IXUWU) that can help understand how the technology works.
+<img width="800" alt="image" src="https://user-images.githubusercontent.com/28604909/227029794-93872c9e-a56c-45a5-a7d8-cbcb0e22aac8.png">
+
+Image from Arima genomics.
 
 There are countless pipelines to use Hi-C data for scaffolding, such as [SALSA](https://github.com/marbl/SALSA) or [YAhS](https://github.com/c-zhou/yahs). They are all based on mapping the Hi-C reads onto our assembly and joining the contigs based on the level of Hi-C signal, which translates into DNA interaction (aka genome proximity). Sadly we do not have Hi-C data of our *B. luxurians* genome to keep building on it. Nevertheless, here's an example from another genome (*Cirsium vulgare*, the Scottish thistle ):
 
@@ -256,7 +259,15 @@ There are countless pipelines to use Hi-C data for scaffolding, such as [SALSA](
 
 ### 4.3 Genome curation using Hi-C maps
 
+The level of physical proxmity between two sequences inferred by the Hi-C datasets can be translated into "contact maps" or "Hi-C maps" in which you can tell how close two sequences are in the genome by the level of signal in a heatmap:
 
+<img width="600" alt="image" src="https://user-images.githubusercontent.com/28604909/227029433-16f79cb0-a0e6-4abf-b7d5-7ceac6687c43.png">
+
+(Wang et al.,2019)
+
+These maps can be used to spot find mistakes in our assembly such as missassembled regions, haplotype duplications, translocations, or to even relocate smaller fragments within a chromosome.
+
+To modify hi-c maps in .pretext format, you can use the [PretextView](https://github.com/wtsi-hpag/PretextView) tool which will allow you to manually modify your map and will translate your changes into a text file (agp format) with the coordinates of your genome edits. This will allow you to transform your assembly fasta file into your shiny **manually curated** ```final_assembly.fasta```. This process is called genome curation, and there is a full tutorial [here](https://gitlab.com/wtsi-grit/rapid-curation/-/blob/main/RAPID%20CURATION%20TRAINING%20MANUAL.pdf).
 
 ## 5. Closing remarks and final discussions
 

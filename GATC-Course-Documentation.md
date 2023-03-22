@@ -242,13 +242,23 @@ and after purging:
 
 ### 4.2 Intro to Hi-C scaffolding and genome manual curation
 
-Another way to improve our genome assembly's contiguity is by generating Hi-C data. This sequencing technique (chromosome conformation capture)
+Another way to improve our genome assembly's contiguity is by generating Hi-C data. This sequencing technique (chromosome conformation capture) is based on squencing paired-end short-read data from adjacent chromosomal regions, linking chromosomal structure directly to the genomic sequence. This type of dataset is of great help to build chromosome-level genome assemblies, and they can be used to scaffold our contigs into pseudo-chromosomes.
+
+There are countless pipelines to use Hi-C data for scaffolding, such as [SALSA](https://github.com/marbl/SALSA) or [YAhS](https://github.com/c-zhou/yahs). They are all based on mapping the Hi-C reads onto our assembly and joining the contigs based on the level of Hi-C signal, which translates into DNA interaction (aka genome proximity). Sadly we do not have Hi-C data of our *B. luxurians* genome to keep building on it. Nevertheless, here's an example from another genome (*Cirsium vulgare*, the Scottish thistle ):
+
+<img width="601" alt="image" src="https://user-images.githubusercontent.com/28604909/227026103-a59ea807-a7df-4237-be08-91ceb052b4e9.png">
+
+### Questions:
+
+ * What are the main differences? How has the genome been improved?
+ * What do you think the busco and kat comp differences between these two assembly versions would be?
+
+### 4.3 Genome curation using Hi-C maps
 
 
-### 4.3 Genome curation using Hi-C maps: practical exercise
 
 ## 5. Closing remarks and final discussions
 
-This slot is saved for final questions and take home messages. Please feel free to contact me with any feedback on the course!
+This slot is saved for final questions and take home messages. Please feel free to contact me at lcampos@rbge.org.uk with any feedback on the course!
 Slides of this section can be found [here](https://docs.google.com/presentation/d/1fy3_vAmycnCQGnDndBzrjzU5u7Ne93bjM-UgVANavD0/edit?usp=sharing).
 

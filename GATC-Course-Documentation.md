@@ -250,6 +250,5 @@ Another way to improve our genome assembly's contiguity is by generating Hi-C da
 ## 5. Closing remarks and final discussions
 
 This slot is saved for final questions and take home messages. Please feel free to contact me with any feedback on the course!
-Slides of this section can be found [here](![Blux_reads_vs_purgedassembly-main mx spectra-cn](https://user-images.githubusercontent.com/28604909/227015139-d844b64c-914e-41bb-9208-8a7ec40e7ad8.png)
-).
+Slides of this section can be found [here](https://docs.google.com/presentation/d/1fy3_vAmycnCQGnDndBzrjzU5u7Ne93bjM-UgVANavD0/edit?usp=sharing).
 

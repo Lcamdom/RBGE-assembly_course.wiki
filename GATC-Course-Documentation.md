@@ -228,7 +228,8 @@ When the heterozygosity is high and alleles are not collapsed together we have h
 
 We can assess the purge_dups effect by looking at the assembly stats, busco or kat completeness plots before and after purging and assembly.
 For example, these are the assembly stats and busco results of the *B. luxurians* hifiasm assembly before and after purging:
-<img width="496" alt="image" src="https://user-images.githubusercontent.com/28604909/227014242-46d755e3-1e54-4464-b397-3afa0da95279.png">
+
+<img width="600" alt="image" src="https://user-images.githubusercontent.com/28604909/227026922-96e97f85-816e-4556-9552-4dd1e27844f8.png">
 
 And these are the kmer completeness plots before purging:
 ![Blux_reads_vs_primassembly-main mx spectra-cn](https://user-images.githubusercontent.com/28604909/227014970-f7fd860b-5ec8-4256-b18d-1a06a020c0ff.png)
@@ -246,7 +247,7 @@ Another way to improve our genome assembly's contiguity is by generating Hi-C da
 
 There are countless pipelines to use Hi-C data for scaffolding, such as [SALSA](https://github.com/marbl/SALSA) or [YAhS](https://github.com/c-zhou/yahs). They are all based on mapping the Hi-C reads onto our assembly and joining the contigs based on the level of Hi-C signal, which translates into DNA interaction (aka genome proximity). Sadly we do not have Hi-C data of our *B. luxurians* genome to keep building on it. Nevertheless, here's an example from another genome (*Cirsium vulgare*, the Scottish thistle ):
 
-<img width="601" alt="image" src="https://user-images.githubusercontent.com/28604909/227026103-a59ea807-a7df-4237-be08-91ceb052b4e9.png">
+<img width="600" alt="image" src="https://user-images.githubusercontent.com/28604909/227026103-a59ea807-a7df-4237-be08-91ceb052b4e9.png">
 
 ### Questions:
 

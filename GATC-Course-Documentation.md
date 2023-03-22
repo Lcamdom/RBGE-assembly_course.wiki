@@ -7,14 +7,14 @@ Here you will find all the course documentation for the GATC course.
 A few main aspects of the course:
  * We will work from the [cropdiversity server](https://help.cropdiversity.ac.uk/). **Everyone is expected to have access to cropdiversity** and create their own working space (preferably on scratch: ```/mnt/shared/scratch/your_username```). 
  * The course materials (datasets, scripts and output files) can be found on: ```/mnt/shared/projects/rbge/GATC-course/```. 
- * This course **does not include any introduction on how to work on the command line or on how to use cropdiversity**. If you are new to all this, don't worry, you will still be able to follow the course and participate in the discussions. If you would like to do all the practical exercises, I'd recommend going through the [cropdiversity helpage](https://help.cropdiversity.ac.uk/slurm-overview.html#jobs) to learn how to submit jobs, and maybe check a command line tutorial for beginners like [this one](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview).
+ * This course **does not include any introduction on how to work on the command line or on how to use cropdiversity**. If you are new to all this, don't worry, you will still be able to follow the course and participate in the discussions. If you would like to do all the practical exercises, I'd recommend going through the [cropdiversity help page](https://help.cropdiversity.ac.uk/slurm-overview.html#jobs) to learn how to submit jobs, and maybe check a command line tutorial for beginners like [this one](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview).
  * The aim of the course is to provide **an introduction to the concept of genome assembly** and to take you through the process while understanding every step. I will be also explaining and emphasizing **how diverse genomes can be, and how these differences will have an impact on your assembly** process and output.
 
 You'll find the course intro slides [here](https://docs.google.com/presentation/d/1LIe6Et_eUkI9yX-mJajGCG7Cpf_wb_8gIa3szm3H7ZU/edit?usp=sharing).
 
 ## 2. Intro to genome sequencing and NGS data
 
-Here we will go through the different 1technologies we can use for genome sequencing, their current pros and cons, their different datasets and the effect of each type of data on the assembly process. 
+Here we will go through the different technologies we can use for genome sequencing, their current pros and cons, their different datasets and the effect of each type of data on the assembly process. 
 
 Slides can be found [here](https://docs.google.com/presentation/d/1RGrOk_ehIlQwSnyG_qa7m2f9sM3B0qlqAD4BO14oggo/edit?usp=sharing).
 
@@ -22,7 +22,7 @@ Slides can be found [here](https://docs.google.com/presentation/d/1RGrOk_ehIlQwS
 #### Short read data
 To check the quality of our short-read dataset we are using [fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/). 
 
-You can run fastqc on the *Begonia luxurians* illumina dataset. Just type on your working directory:
+You can run fastqc on the *Begonia luxurians* Illumina dataset. Just type on your working directory:
 ```sbatch /mnt/shared/projects/rbge/GATC-course/1-data_QC/short_reads/fastqc/script/fastqc.sh```
 
 We have used a very simple script:

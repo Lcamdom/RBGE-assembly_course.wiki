@@ -14,7 +14,7 @@ You'll find the course intro slides [here](https://docs.google.com/presentation/
 
 ## 2. Intro to genome sequencing and NGS data
 
-Here we will go through the different sequencing technologies we can use for genome sequencing, their current pros and cons, their different datasets and the effect of each type of data on the assembly process. 
+Here we will go through the different 1technologies we can use for genome sequencing, their current pros and cons, their different datasets and the effect of each type of data on the assembly process. 
 
 Slides can be found [here](https://docs.google.com/presentation/d/1RGrOk_ehIlQwSnyG_qa7m2f9sM3B0qlqAD4BO14oggo/edit?usp=sharing).
 
@@ -220,11 +220,16 @@ Here's how the busco script looks like (you can submit it by running ```sbatch /
 If you'd like to run busco on the platanus assembly, the script is here ```/mnt/shared/projects/rbge/GATC-course/4-assembly_QC/busco/platanus_assembly/script/busco-platanus.sh```.
 
 
-
 ## 4. Improving your genome assembly
-Slides [here](https://docs.google.com/presentation/d/1er0K6HwZUMN-0s1FNjVkYclXqEkcwgFeiSv75fDJZjU/edit?usp=sharing).
+Now we have a genome assembly, and thanks to the QC steps we know their completeness and duplication level. Here we will go through a number of steps that can be taken to improve a genome assembly by both improving contiguity and removing redundat alleles. Slides of this course section are [here](https://docs.google.com/presentation/d/1er0K6HwZUMN-0s1FNjVkYclXqEkcwgFeiSv75fDJZjU/edit?usp=sharing).
 
 ### 4.1 Intro to haplotype purging
+When the heterozygosity is high and alleles are not collapsed together we have haplotype duplications in a genome assembly. Because all alleles should be evenly sequenced in a genome, these "duplicated" contigs will have half the coverage of the collapsed parts of the genome, and this can help distiguish and eliminate one of the copies from the main assembly. This step is called haplotype purging, and can be done by running the [purge_dups](https://github.com/dfguan/purge_dups) pipeline. This pipeline is very memory-heavy and we will not be running it during the course, but we will evaluate its performance on a few genomes. This can be assessed by looking at the assembly stats, busco or kat completeness plots before and after purging and assembly.
+
+For example:
+
+
+
 ### 4.2 Intro to Hi-C scaffolding and genome manual curation
 ### 4.3 Genome curation using Hi-C maps: practical exercise
 

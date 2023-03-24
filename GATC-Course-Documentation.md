@@ -272,6 +272,8 @@ These maps can be used to spot find mistakes in our assembly such as missassembl
 
 To modify hi-c maps in .pretext format, you can use the [PretextView](https://github.com/wtsi-hpag/PretextView) tool which will allow you to manually modify your map and will translate your changes into a text file (agp format) with the coordinates of your genome edits. This will allow you to transform your assembly fasta file into your shiny **manually curated** ```final_assembly.fasta```. This process is called genome curation, and there is a full tutorial [here](https://gitlab.com/wtsi-grit/rapid-curation/-/blob/main/RAPID%20CURATION%20TRAINING%20MANUAL.pdf).
 
+[Link to google drive for Pretext map](https://drive.google.com/file/d/1aC-TJNEx5IVwGXFaBYALyJU1oTlYolLU/view?usp=share_link)
+
 ## 5. Closing remarks and final discussions
 
 This slot is saved for final questions and take home messages. Please feel free to contact me at lcampos@rbge.org.uk with any feedback on the course!
